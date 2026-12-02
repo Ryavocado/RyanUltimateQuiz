@@ -8,11 +8,11 @@
   --font-title: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   --font-body: Tahoma, 'Segoe UI', Geneva, Verdana, sans-serif;
 
-  /* Windows XP Luna Blue Chrome with 20% transparency */
-  --xp-border-outer: rgba(0, 30, 122, 0.84);
-  --xp-border-main: rgba(0, 84, 227, 0.82);
-  --xp-surface: rgba(236, 233, 216, 0.80);
-  --xp-stage-bg: rgba(255, 255, 255, 0.80);
+  /* Windows XP Luna Blue Chrome with frosted transparency */
+  --xp-border-outer: rgba(0, 30, 122, 0.80);
+  --xp-border-main: rgba(0, 84, 227, 0.78);
+  --xp-surface: rgba(236, 233, 216, 0.56);
+  --xp-stage-bg: rgba(255, 255, 255, 0.58);
   --xp-text: #111827;
   --xp-text-muted: #4b5563;
 
@@ -34,7 +34,7 @@ html, body {
   background: #0c0916;
   color: var(--xp-text);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 17px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -117,16 +117,15 @@ html, body {
   position: fixed;
   z-index: 20;
   width: min(860px, calc(100vw - 24px));
-  height: min(620px, calc(100vh - 48px));
   min-width: 340px;
-  min-height: 260px;
+  min-height: 180px;
   max-width: calc(100vw - 16px);
-  max-height: calc(100vh - 16px);
+  max-height: calc(100vh - 24px);
   display: flex;
   flex-direction: column;
   background: var(--xp-surface);
-  backdrop-filter: blur(8px) saturate(1.12);
-  -webkit-backdrop-filter: blur(8px) saturate(1.12);
+  backdrop-filter: blur(6px) saturate(1.15);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
   border-radius: 8px 8px 3px 3px;
   border: 3px solid var(--xp-border-main);
   border-top: none;
@@ -203,17 +202,17 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  height: 35px;
-  padding: 0 7px 0 10px;
+  height: 38px;
+  padding: 0 8px 0 11px;
   background: linear-gradient(
     180deg,
-    rgba(63, 149, 255, 0.86) 0%,
-    rgba(31, 114, 245, 0.84) 8%,
-    rgba(5, 87, 230, 0.82) 22%,
-    rgba(0, 83, 225, 0.82) 55%,
-    rgba(0, 71, 204, 0.84) 82%,
-    rgba(0, 61, 184, 0.86) 92%,
-    rgba(30, 100, 220, 0.84) 100%
+    rgba(63, 149, 255, 0.80) 0%,
+    rgba(31, 114, 245, 0.78) 8%,
+    rgba(5, 87, 230, 0.76) 22%,
+    rgba(0, 83, 225, 0.76) 55%,
+    rgba(0, 71, 204, 0.78) 82%,
+    rgba(0, 61, 184, 0.80) 92%,
+    rgba(30, 100, 220, 0.78) 100%
   );
   border-top: 1px solid rgba(108, 178, 255, 0.85);
   border-bottom: 1px solid rgba(0, 40, 136, 0.85);
@@ -243,7 +242,7 @@ html, body {
 
 .xp-title-text {
   font-family: var(--font-title);
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: 0.01em;
@@ -300,9 +299,9 @@ html, body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
-  background: linear-gradient(180deg, rgba(246, 245, 239, 0.80) 0%, rgba(232, 229, 213, 0.80) 100%);
-  border-bottom: 1px solid rgba(172, 168, 153, 0.78);
+  padding: 7px 11px;
+  background: linear-gradient(180deg, rgba(246, 245, 239, 0.62) 0%, rgba(232, 229, 213, 0.62) 100%);
+  border-bottom: 1px solid rgba(172, 168, 153, 0.68);
   flex-shrink: 0;
   flex-wrap: wrap;
 }
@@ -316,12 +315,12 @@ html, body {
 
 .xp-btn {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.5px;
   color: #111827;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(243, 242, 236, 0.85) 55%, rgba(227, 223, 210, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(243, 242, 236, 0.76) 55%, rgba(227, 223, 210, 0.76) 100%);
   border: 1px solid #7f9db9;
   border-radius: 3px;
-  padding: 5px 11px;
+  padding: 6px 13px;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(0, 0, 0, 0.08);
   display: inline-flex;
@@ -377,12 +376,12 @@ html, body {
 
 .footstep-chip {
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13px;
   color: #2b4570;
-  background: rgba(238, 244, 252, 0.88);
+  background: rgba(238, 244, 252, 0.82);
   border: 1px solid #b5cce8;
   border-radius: 2px;
-  padding: 2px 7px;
+  padding: 2px 8px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -413,11 +412,11 @@ html, body {
    ========================================================================== */
 .story-stage {
   position: relative;
-  flex: 1;
+  flex: 1 1 auto;
   overflow-y: auto;
   overflow-x: hidden;
   padding: 22px 26px 24px;
-  min-height: 180px;
+  min-height: 0;
   background: var(--xp-stage-bg);
   scrollbar-width: thin;
   scrollbar-color: #9ab6e0 rgba(239, 237, 228, 0.6);
@@ -435,18 +434,18 @@ html, body {
 
 /* Titles strictly in Segoe UI */
 .scene-title {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-family: var(--font-title);
-  font-size: clamp(22px, 3vw, 27px);
+  font-size: clamp(25px, 3.4vw, 32px);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.32;
   color: #0d1f40;
 }
 
 .section-heading {
   margin: 18px 0 10px;
   font-family: var(--font-title);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
   color: #16376b;
 }
@@ -455,20 +454,20 @@ html, body {
 .choices-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
 }
 
 .choice-btn {
   width: 100%;
   text-align: left;
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 18px;
   line-height: 1.5;
   color: #111827;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(247, 246, 241, 0.80) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(247, 246, 241, 0.66) 100%);
   border: 1px solid rgba(150, 176, 204, 0.9);
   border-radius: 4px;
-  padding: 12px 15px;
+  padding: 14px 17px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -529,14 +528,14 @@ html, body {
 
 .choice-key {
   font-family: var(--font-body);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
   color: #003c9d;
   background: linear-gradient(180deg, #f3f7ff 0%, #d9e7fc 100%);
   border: 1px solid #8eb1e2;
   border-radius: 3px;
-  width: 25px;
-  height: 25px;
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -564,9 +563,9 @@ html, body {
 
 .choice-badge {
   font-family: var(--font-body);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 3px;
   white-space: nowrap;
   display: inline-flex;
@@ -596,7 +595,7 @@ html, body {
 }
 .result-kicker {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: #4b5563;
   text-transform: uppercase;
@@ -606,7 +605,7 @@ html, body {
 .result-headline {
   margin: 0;
   font-family: var(--font-title);
-  font-size: clamp(24px, 3.6vw, 31px);
+  font-size: clamp(27px, 4vw, 35px);
   font-weight: 700;
   line-height: 1.25;
   color: #0b2c66;
@@ -614,20 +613,20 @@ html, body {
 .previously-note {
   margin: 8px 0 0;
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 15px;
   color: #4b5563;
   font-style: italic;
 }
 
 .regret-btn {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(245, 244, 238, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(245, 244, 238, 0.68) 100%);
   border-color: #b7b3a4;
   color: #2c3442;
-  font-size: 14px;
-  padding: 10px 13px;
+  font-size: 15.5px;
+  padding: 11px 14px;
 }
 .regret-step-tag {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: #5b667a;
   background: rgba(236, 234, 225, 0.9);
   border: 1px solid #c9c5b6;
@@ -661,8 +660,8 @@ html, body {
 }
 .summary-list li {
   font-family: var(--font-body);
-  font-size: 14.5px;
-  padding: 10px 13px;
+  font-size: 16px;
+  padding: 11px 14px;
   background: rgba(248, 247, 242, 0.84);
   border: 1px solid #c9c5b6;
   border-radius: 3px;
@@ -752,14 +751,14 @@ html, body {
   padding: 18px 20px;
   background: rgba(255, 255, 255, 0.86);
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.55;
   color: #1f2937;
 }
 .modal-body h3 {
   margin: 0 0 8px;
   font-family: var(--font-title);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   color: #0b2c66;
 }

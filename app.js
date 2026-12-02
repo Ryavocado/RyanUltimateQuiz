@@ -212,11 +212,18 @@ function animateTransition(direction) {
   }
 }
 
+function formatChoiceText(rawText) {
+  return String(rawText)
+    .replace(/^[a-z]\)\s*/i, '')
+    .replace(/\s*\(Go to [^)]+\)\s*$/i, '')
+    .trim();
+}
+
 function renderFootsteps() {
   el.footsteps.innerHTML = '';
   const trail = [];
   state.lastChoices.forEach((ch, idx) => {
-    trail.push({ label: 'Q' + ch.parentId, title: 'Rewind to Q' + ch.parentId + ' (chose: ' + ch.text + ')', idx });
+    trail.push({ label: 'Q' + ch.parentId, title: 'Rewind to Q' + ch.parentId + ' (chose: ' + formatChoiceText(ch.text) + ')', idx });
   });
   const currLabel = state.finished
     ? 'Finished'
@@ -399,7 +406,7 @@ function renderQuestionView() {
 
     const txt = document.createElement('span');
     txt.className = 'choice-text';
-    txt.textContent = ans.text;
+    txt.textContent = formatChoiceText(ans.text);
     left.appendChild(txt);
     btn.appendChild(left);
 
@@ -469,7 +476,7 @@ function renderResultView() {
 
     const txt = document.createElement('span');
     txt.className = 'choice-text';
-    txt.textContent = ch.text;
+    txt.textContent = formatChoiceText(ch.text);
     left.appendChild(txt);
 
     btn.appendChild(left);
@@ -575,7 +582,7 @@ function renderDanglingView(id) {
    ========================================================================== */
 function centerWindowInitial() {
   const w = el.win.offsetWidth || Math.min(860, window.innerWidth - 24);
-  const h = el.win.offsetHeight || Math.min(620, window.innerHeight - 48);
+  const h = el.win.offsetHeight || 420;
   const left = Math.max(12, Math.round((window.innerWidth - w) / 2));
   const top = Math.max(12, Math.round((window.innerHeight - h) / 2));
   el.win.style.left = left + 'px';
