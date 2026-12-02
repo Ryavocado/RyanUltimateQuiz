@@ -47,6 +47,7 @@ html, body {
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+  filter: saturate(0.8);
   z-index: 0;
   transform-origin: 50% 50%;
   will-change: transform, opacity;

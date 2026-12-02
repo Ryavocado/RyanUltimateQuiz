@@ -394,7 +394,7 @@ function renderQuestionView() {
 
     const key = document.createElement('span');
     key.className = 'choice-key';
-    key.textContent = String(idx + 1);
+    key.textContent = (ans.letter || String.fromCharCode(65 + idx)).toUpperCase();
     left.appendChild(key);
 
     if (startColorDots && startColorDots[ans.letter]) {
@@ -845,8 +845,10 @@ window.addEventListener('keydown', (e) => {
       e.preventDefault();
       revertStep();
     }
-  } else if (/^[1-3]$/.test(e.key) && !state.isMinimized && !state.finished && !isResultId(state.current)) {
-    const btn = el.storyCard.querySelector('.choice-btn[data-choice-index="' + e.key + '"]');
+  } else if (/^[1-3a-c]$/i.test(e.key) && !state.isMinimized && !state.finished && !isResultId(state.current)) {
+    const keyMap = { a: '1', b: '2', c: '3' };
+    const mappedIndex = keyMap[e.key.toLowerCase()] || e.key;
+    const btn = el.storyCard.querySelector('.choice-btn[data-choice-index="' + mappedIndex + '"]');
     if (btn) {
       e.preventDefault();
       btn.click();
