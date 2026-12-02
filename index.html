@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallel Absurdity</title>
+  <meta name="description" content="Parallel Absurdity quiz with Windows XP Luna chrome and Hallway 2001 procedural liminal corridors." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-viewport Hallway 2001 Bayer-dithered pixel-art corridor canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle start-colour mood veil -->
+  <div id="mood-veil" class="mood-veil" aria-hidden="true"></div>
+
+  <!-- Permanent CRT scanlines & subtle vignette -->
+  <div id="crt-overlay" class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Rewind OSD flash -->
+  <div id="rewind-osd" class="rewind-osd" aria-hidden="true">&laquo; REWIND</div>
+
+  <!-- Main Draggable / Minimizable / Maximizable Windows XP Luna Window -->
+  <main id="app-window" class="xp-window" role="application" aria-label="Parallel Absurdity Quiz">
+    <!-- Windows XP Titlebar (drag handle) -->
+    <header id="window-titlebar" class="xp-titlebar">
+      <div class="xp-titlebar-left">
+        <svg class="xp-app-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="1" y="2" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#002b80" stroke-width="1.2"/>
+          <rect x="1.6" y="2.6" width="12.8" height="3.2" fill="#1e72f0"/>
+          <rect x="3" y="7.5" width="4" height="2" fill="#2c7be5"/>
+          <rect x="3" y="10.5" width="7" height="1.5" fill="#8ca9d4"/>
+          <circle cx="11.5" cy="9" r="1.6" fill="#e85838"/>
+        </svg>
+        <span id="window-title-text" class="xp-title-text">Parallel Absurdity</span>
+      </div>
+      <div class="xp-titlebar-controls">
+        <button id="btn-minimize" class="xp-ctrl-btn" type="button" title="Minimize" aria-label="Minimize window">
+          <svg viewBox="0 0 11 11" aria-hidden="true"><rect x="2" y="7.5" width="7" height="1.8" fill="#fff"/></svg>
+        </button>
+        <button id="btn-maximize" class="xp-ctrl-btn" type="button" title="Maximize" aria-label="Maximize or restore window">
+          <svg viewBox="0 0 11 11" aria-hidden="true">
+            <rect x="1.8" y="2" width="7.4" height="7" fill="none" stroke="#fff" stroke-width="1.4"/>
+            <rect x="1.8" y="2" width="7.4" height="2.2" fill="#fff"/>
+          </svg>
+        </button>
+        <button id="btn-close" class="xp-ctrl-btn xp-close" type="button" title="Close" aria-label="Close window">
+          <svg viewBox="0 0 11 11" aria-hidden="true">
+            <path d="M2.5 2.5 L8.5 8.5 M8.5 2.5 L2.5 8.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Minimal XP Toolbar & Footsteps Trail -->
+    <div class="xp-toolbar">
+      <div class="xp-toolbar-actions">
+        <button id="btn-revert" class="xp-btn" type="button" disabled title="Step back (Left Arrow or Backspace)">
+          &#9664; Revert
+        </button>
+        <button id="btn-restart" class="xp-btn" type="button" title="Restart from Question 1">
+          &#8634; Restart
+        </button>
+      </div>
+      <nav id="footsteps-bar" class="footsteps-wrap" aria-label="Question footsteps path"></nav>
+    </div>
+
+    <!-- Main Quiz Viewport -->
+    <section id="story-stage" class="story-stage" aria-live="polite">
+      <div id="story-card" class="story-card">
+        <p class="loading-text">Loading quiz&hellip;</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimized Windows XP Taskbar Pill -->
+  <button id="taskbar-pill" class="xp-taskbar-pill hidden" type="button" title="Restore Parallel Absurdity">
+    <svg class="xp-app-icon" viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="1" y="2" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#002b80" stroke-width="1.2"/>
+      <rect x="1.6" y="2.6" width="12.8" height="3.2" fill="#1e72f0"/>
+    </svg>
+    Parallel Absurdity
+  </button>
+
+  <!-- Close Confirmation Modal (XP Dialog) -->
+  <div id="close-overlay" class="xp-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Close Window Options">
+    <div class="xp-modal">
+      <div class="xp-titlebar" style="cursor: default;">
+        <div class="xp-titlebar-left">
+          <span class="xp-title-text">Parallel Absurdity</span>
+        </div>
+        <div class="xp-titlebar-controls">
+          <button id="btn-close-cancel-x" class="xp-ctrl-btn xp-close" type="button" aria-label="Cancel">
+            <svg viewBox="0 0 11 11" aria-hidden="true">
+              <path d="M2.5 2.5 L8.5 8.5 M8.5 2.5 L2.5 8.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <h3>Leave the corridor window?</h3>
+        <p>You can minimize the window to view the liminal corridor behind it, or restart the quiz from Question 1.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-close-minimize" class="xp-btn primary" type="button">Minimize</button>
+        <button id="btn-close-restart" class="xp-btn" type="button">Restart</button>
+        <button id="btn-close-cancel" class="xp-btn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
