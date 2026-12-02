@@ -574,8 +574,8 @@ function renderDanglingView(id) {
    WINDOWS XP DRAGGABLE / MINIMIZABLE / MAXIMIZABLE WINDOW ENGINE
    ========================================================================== */
 function centerWindowInitial() {
-  const w = Math.min(690, window.innerWidth - 24);
-  const h = el.win.offsetHeight || 420;
+  const w = el.win.offsetWidth || Math.min(860, window.innerWidth - 24);
+  const h = el.win.offsetHeight || Math.min(620, window.innerHeight - 48);
   const left = Math.max(12, Math.round((window.innerWidth - w) / 2));
   const top = Math.max(12, Math.round((window.innerHeight - h) / 2));
   el.win.style.left = left + 'px';
@@ -670,7 +670,7 @@ el.titlebar.addEventListener('pointerdown', (e) => {
     state.isMaximized = false;
     el.win.classList.remove('maximized');
     el.btnMaximize.title = 'Maximize';
-    const restoredW = el.win.offsetWidth || 680;
+    const restoredW = el.win.offsetWidth || 860;
     const newLeft = Math.max(8, Math.min(window.innerWidth - restoredW - 8, e.clientX - restoredW / 2));
     const newTop = Math.max(8, e.clientY - 14);
     el.win.style.left = newLeft + 'px';
@@ -707,11 +707,97 @@ el.titlebar.addEventListener('dblclick', (e) => {
 
 window.addEventListener('resize', () => {
   if (!state.isMaximized && !state.isMinimized) {
+    if (el.win.style.width) {
+      const maxW = Math.max(340, window.innerWidth - 16);
+      if (el.win.offsetWidth > maxW) el.win.style.width = maxW + 'px';
+    }
+    if (el.win.style.height) {
+      const maxH = Math.max(260, window.innerHeight - 16);
+      if (el.win.offsetHeight > maxH) el.win.style.height = maxH + 'px';
+    }
     const rect = el.win.getBoundingClientRect();
     const clamped = clampWindowPosition(rect.left, rect.top);
     el.win.style.left = clamped.left + 'px';
     el.win.style.top = clamped.top + 'px';
   }
+});
+
+/* ------------------------------ Window Resizing --------------------------- */
+let resizeState = null;
+const MIN_WIN_W = 340;
+const MIN_WIN_H = 260;
+
+el.win.querySelectorAll('.xp-resize-handle').forEach((handle) => {
+  handle.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || state.isMaximized || state.isMinimized) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const rect = el.win.getBoundingClientRect();
+    resizeState = {
+      pointerId: e.pointerId,
+      dir: handle.dataset.dir,
+      startX: e.clientX,
+      startY: e.clientY,
+      startLeft: rect.left,
+      startTop: rect.top,
+      startWidth: rect.width,
+      startHeight: rect.height,
+      handle
+    };
+    el.win.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+
+  handle.addEventListener('pointermove', (e) => {
+    if (!resizeState || e.pointerId !== resizeState.pointerId) return;
+    const { dir, startX, startY, startLeft, startTop, startWidth, startHeight } = resizeState;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const margin = 8;
+
+    let left = startLeft;
+    let top = startTop;
+    let width = startWidth;
+    let height = startHeight;
+
+    if (dir.includes('e')) {
+      const maxW = window.innerWidth - startLeft - margin;
+      width = Math.max(MIN_WIN_W, Math.min(maxW, startWidth + dx));
+    }
+    if (dir.includes('s')) {
+      const maxH = window.innerHeight - startTop - margin;
+      height = Math.max(MIN_WIN_H, Math.min(maxH, startHeight + dy));
+    }
+    if (dir.includes('w')) {
+      const rightEdge = startLeft + startWidth;
+      const maxW = rightEdge - margin;
+      width = Math.max(MIN_WIN_W, Math.min(maxW, startWidth - dx));
+      left = rightEdge - width;
+    }
+    if (dir.includes('n')) {
+      const bottomEdge = startTop + startHeight;
+      const maxH = bottomEdge - margin;
+      height = Math.max(MIN_WIN_H, Math.min(maxH, startHeight - dy));
+      top = bottomEdge - height;
+    }
+
+    el.win.style.left = left + 'px';
+    el.win.style.top = top + 'px';
+    el.win.style.width = width + 'px';
+    el.win.style.height = height + 'px';
+  });
+
+  function endResize(e) {
+    if (!resizeState || e.pointerId !== resizeState.pointerId) return;
+    el.win.classList.remove('resizing');
+    const rect = el.win.getBoundingClientRect();
+    state.savedRect = { left: rect.left, top: rect.top };
+    try { resizeState.handle.releasePointerCapture(e.pointerId); } catch (_) {}
+    resizeState = null;
+  }
+
+  handle.addEventListener('pointerup', endResize);
+  handle.addEventListener('pointercancel', endResize);
 });
 
 /* ------------------------------ Event Wiring ------------------------------ */

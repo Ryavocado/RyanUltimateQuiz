@@ -34,7 +34,7 @@ html, body {
   background: #0c0916;
   color: var(--xp-text);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -116,8 +116,12 @@ html, body {
 .xp-window {
   position: fixed;
   z-index: 20;
-  width: min(690px, calc(100vw - 24px));
-  max-height: calc(100vh - 56px);
+  width: min(860px, calc(100vw - 24px));
+  height: min(620px, calc(100vh - 48px));
+  min-width: 340px;
+  min-height: 260px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
   display: flex;
   flex-direction: column;
   background: var(--xp-surface);
@@ -137,7 +141,8 @@ html, body {
   transition: width 240ms var(--ease-out), height 240ms var(--ease-out), max-height 240ms var(--ease-out);
 }
 
-.xp-window.dragging {
+.xp-window.dragging,
+.xp-window.resizing {
   transition: none;
   user-select: none;
 }
@@ -147,6 +152,7 @@ html, body {
   top: 10px !important;
   width: calc(100vw - 20px) !important;
   height: calc(100vh - 20px) !important;
+  max-width: calc(100vw - 20px) !important;
   max-height: calc(100vh - 20px) !important;
 }
 
@@ -155,14 +161,50 @@ html, body {
   visibility: hidden;
 }
 
+/* Windows XP Resize Handles */
+.xp-resize-handle {
+  position: absolute;
+  z-index: 30;
+  touch-action: none;
+}
+.xp-window.maximized .xp-resize-handle {
+  display: none;
+}
+.xp-resize-n { top: -3px; left: 10px; right: 10px; height: 7px; cursor: ns-resize; }
+.xp-resize-s { bottom: -3px; left: 10px; right: 12px; height: 7px; cursor: ns-resize; }
+.xp-resize-e { top: 10px; right: -3px; bottom: 12px; width: 7px; cursor: ew-resize; }
+.xp-resize-w { top: 10px; left: -3px; bottom: 10px; width: 7px; cursor: ew-resize; }
+.xp-resize-ne { top: -3px; right: -3px; width: 12px; height: 12px; cursor: nesw-resize; }
+.xp-resize-nw { top: -3px; left: -3px; width: 12px; height: 12px; cursor: nwse-resize; }
+.xp-resize-sw { bottom: -3px; left: -3px; width: 12px; height: 12px; cursor: nesw-resize; }
+.xp-resize-se {
+  bottom: -2px;
+  right: -2px;
+  width: 15px;
+  height: 15px;
+  cursor: nwse-resize;
+  background:
+    linear-gradient(135deg,
+      transparent 45%,
+      rgba(0, 56, 168, 0.55) 45%, rgba(0, 56, 168, 0.55) 52%,
+      transparent 52%,
+      transparent 64%,
+      rgba(0, 56, 168, 0.55) 64%, rgba(0, 56, 168, 0.55) 71%,
+      transparent 71%,
+      transparent 83%,
+      rgba(0, 56, 168, 0.55) 83%, rgba(0, 56, 168, 0.55) 90%,
+      transparent 90%
+    );
+}
+
 /* Authentic Windows XP Luna Glossy Blue Titlebar (80% opacity) */
 .xp-titlebar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  height: 31px;
-  padding: 0 6px 0 8px;
+  height: 35px;
+  padding: 0 7px 0 10px;
   background: linear-gradient(
     180deg,
     rgba(63, 149, 255, 0.86) 0%,
@@ -201,7 +243,7 @@ html, body {
 
 .xp-title-text {
   font-family: var(--font-title);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #ffffff;
   letter-spacing: 0.01em;
@@ -274,12 +316,12 @@ html, body {
 
 .xp-btn {
   font-family: var(--font-body);
-  font-size: 11.5px;
+  font-size: 13px;
   color: #111827;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(243, 242, 236, 0.85) 55%, rgba(227, 223, 210, 0.85) 100%);
   border: 1px solid #7f9db9;
   border-radius: 3px;
-  padding: 4px 9px;
+  padding: 5px 11px;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(0, 0, 0, 0.08);
   display: inline-flex;
@@ -335,12 +377,12 @@ html, body {
 
 .footstep-chip {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   color: #2b4570;
   background: rgba(238, 244, 252, 0.88);
   border: 1px solid #b5cce8;
   border-radius: 2px;
-  padding: 1px 6px;
+  padding: 2px 7px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -374,8 +416,8 @@ html, body {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 18px 20px 20px;
-  min-height: 240px;
+  padding: 22px 26px 24px;
+  min-height: 180px;
   background: var(--xp-stage-bg);
   scrollbar-width: thin;
   scrollbar-color: #9ab6e0 rgba(239, 237, 228, 0.6);
@@ -393,18 +435,18 @@ html, body {
 
 /* Titles strictly in Segoe UI */
 .scene-title {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-family: var(--font-title);
-  font-size: clamp(18px, 2.6vw, 22px);
+  font-size: clamp(22px, 3vw, 27px);
   font-weight: 600;
   line-height: 1.35;
   color: #0d1f40;
 }
 
 .section-heading {
-  margin: 16px 0 8px;
+  margin: 18px 0 10px;
   font-family: var(--font-title);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   color: #16376b;
 }
@@ -413,20 +455,20 @@ html, body {
 .choices-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .choice-btn {
   width: 100%;
   text-align: left;
   font-family: var(--font-body);
-  font-size: 13.5px;
-  line-height: 1.45;
+  font-size: 15.5px;
+  line-height: 1.5;
   color: #111827;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(247, 246, 241, 0.80) 100%);
   border: 1px solid rgba(150, 176, 204, 0.9);
   border-radius: 4px;
-  padding: 10px 12px;
+  padding: 12px 15px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -487,14 +529,14 @@ html, body {
 
 .choice-key {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #003c9d;
   background: linear-gradient(180deg, #f3f7ff 0%, #d9e7fc 100%);
   border: 1px solid #8eb1e2;
   border-radius: 3px;
-  width: 22px;
-  height: 22px;
+  width: 25px;
+  height: 25px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -522,9 +564,9 @@ html, body {
 
 .choice-badge {
   font-family: var(--font-body);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 3px;
   white-space: nowrap;
   display: inline-flex;
@@ -554,7 +596,7 @@ html, body {
 }
 .result-kicker {
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #4b5563;
   text-transform: uppercase;
@@ -564,7 +606,7 @@ html, body {
 .result-headline {
   margin: 0;
   font-family: var(--font-title);
-  font-size: clamp(20px, 3.2vw, 26px);
+  font-size: clamp(24px, 3.6vw, 31px);
   font-weight: 700;
   line-height: 1.25;
   color: #0b2c66;
@@ -572,7 +614,7 @@ html, body {
 .previously-note {
   margin: 8px 0 0;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13.5px;
   color: #4b5563;
   font-style: italic;
 }
@@ -581,11 +623,11 @@ html, body {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(245, 244, 238, 0.78) 100%);
   border-color: #b7b3a4;
   color: #2c3442;
-  font-size: 12.5px;
-  padding: 8px 11px;
+  font-size: 14px;
+  padding: 10px 13px;
 }
 .regret-step-tag {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: #5b667a;
   background: rgba(236, 234, 225, 0.9);
   border: 1px solid #c9c5b6;
@@ -619,8 +661,8 @@ html, body {
 }
 .summary-list li {
   font-family: var(--font-body);
-  font-size: 13px;
-  padding: 8px 11px;
+  font-size: 14.5px;
+  padding: 10px 13px;
   background: rgba(248, 247, 242, 0.84);
   border: 1px solid #c9c5b6;
   border-radius: 3px;
@@ -707,17 +749,17 @@ html, body {
 }
 
 .modal-body {
-  padding: 16px 18px;
+  padding: 18px 20px;
   background: rgba(255, 255, 255, 0.86);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.55;
   color: #1f2937;
 }
 .modal-body h3 {
   margin: 0 0 8px;
   font-family: var(--font-title);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   color: #0b2c66;
 }
