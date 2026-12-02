@@ -354,6 +354,8 @@ function renderQuiz(direction) {
 
   renderFootsteps();
   el.storyStage.scrollTop = 0;
+  ensureWindowFitsContent();
+  requestAnimationFrame(ensureWindowFitsContent);
 
   if (direction) animateTransition(direction);
 }
@@ -600,6 +602,49 @@ function clampWindowPosition(left, top) {
   };
 }
 
+function ensureWindowFitsContent() {
+  if (state.isMaximized || state.isMinimized) return;
+  const margin = 8;
+  const maxW = Math.max(340, window.innerWidth - margin * 2);
+  const maxH = Math.max(180, window.innerHeight - margin * 2);
+
+  if (el.win.style.height && el.storyStage.scrollHeight > el.storyStage.clientHeight) {
+    const extraH = el.storyStage.scrollHeight - el.storyStage.clientHeight;
+    const neededH = Math.min(maxH, el.win.offsetHeight + extraH);
+    if (neededH > el.win.offsetHeight) {
+      el.win.style.height = neededH + 'px';
+    }
+  }
+
+  if (el.win.style.width && el.storyStage.scrollWidth > el.storyStage.clientWidth) {
+    const extraW = el.storyStage.scrollWidth - el.storyStage.clientWidth;
+    const neededW = Math.min(maxW, el.win.offsetWidth + extraW);
+    if (neededW > el.win.offsetWidth) {
+      el.win.style.width = neededW + 'px';
+    }
+  }
+
+  const rect = el.win.getBoundingClientRect();
+  let left = rect.left;
+  let top = rect.top;
+
+  if (rect.right > window.innerWidth - margin) {
+    left = Math.max(margin, window.innerWidth - rect.width - margin);
+  }
+  if (left < margin) left = margin;
+
+  if (rect.bottom > window.innerHeight - margin) {
+    top = Math.max(margin, window.innerHeight - rect.height - margin);
+  }
+  if (top < margin) top = margin;
+
+  if (Math.round(left) !== Math.round(rect.left) || Math.round(top) !== Math.round(rect.top)) {
+    el.win.style.left = Math.round(left) + 'px';
+    el.win.style.top = Math.round(top) + 'px';
+    state.savedRect = { left: Math.round(left), top: Math.round(top) };
+  }
+}
+
 function toggleMaximize() {
   if (state.isMinimized) restoreFromMinimize();
   if (!state.isMaximized) {
@@ -726,6 +771,7 @@ window.addEventListener('resize', () => {
     const clamped = clampWindowPosition(rect.left, rect.top);
     el.win.style.left = clamped.left + 'px';
     el.win.style.top = clamped.top + 'px';
+    ensureWindowFitsContent();
   }
 });
 
