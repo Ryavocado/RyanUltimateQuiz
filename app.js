@@ -812,7 +812,7 @@ el.btnMinimize.addEventListener('click', minimizeWindow);
 el.btnMaximize.addEventListener('click', toggleMaximize);
 el.taskbarPill.addEventListener('click', restoreFromMinimize);
 
-el.btnClose.addEventListener('click', () => el.closeOverlay.classList.remove('hidden'));
+el.btnClose.addEventListener('click', minimizeWindow);
 el.btnCloseCancel.addEventListener('click', () => el.closeOverlay.classList.add('hidden'));
 el.btnCloseCancelX.addEventListener('click', () => el.closeOverlay.classList.add('hidden'));
 el.closeOverlay.addEventListener('click', (e) => {
